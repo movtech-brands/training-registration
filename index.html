@@ -1,0 +1,747 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102B46">
+<title>Free Microsoft Training | Movtech Online Academy</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+--navy:#102B46;
+--blue:#0877C9;
+--light:#EAF5FC;
+--muted:#68798A;
+--border:#DFE8EF;
+--green:#16865B;
+--shadow:0 18px 55px rgba(16,43,70,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:'DM Sans',sans-serif;color:var(--navy);
+background:
+radial-gradient(circle at 10% 10%,rgba(8,119,201,.055) 0 2px,transparent 2.5px),
+radial-gradient(circle at 90% 80%,rgba(8,119,201,.045) 0 2px,transparent 2.5px),#fff;
+background-size:28px 28px,34px 34px,auto;
+min-height:100vh;
+}
+button,input,select{font:inherit}
+.page{width:min(100% - 32px,1050px);margin:auto;padding:35px 0 45px}
+.brand{display:flex;align-items:center;justify-content:center;gap:13px;margin-bottom:28px}
+.brand img{width:62px;height:62px;object-fit:contain}
+.brand-name{font-family:'Manrope',sans-serif;font-size:21px;font-weight:800;letter-spacing:-.6px}
+.brand-tagline{font-size:11px;color:var(--muted);margin-top:3px}
+.intro{text-align:center;max-width:650px;margin:0 auto 27px}
+.free-label{
+display:inline-flex;align-items:center;gap:7px;background:#E9F8F0;color:#16865B;
+padding:7px 13px;border-radius:30px;font-size:11px;font-weight:800;
+text-transform:uppercase;letter-spacing:.7px;margin-bottom:13px
+}
+.intro h1{font-family:'Manrope',sans-serif;font-size:clamp(27px,5vw,39px);line-height:1.2;letter-spacing:-1.5px;margin-bottom:10px}
+.intro h1 span{color:var(--blue)}
+.intro p{color:var(--muted);line-height:1.7;font-size:14px}
+.info-strip{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:17px}
+.info-item{background:#F3F8FC;border:1px solid #E4EEF5;border-radius:9px;padding:9px 13px;font-size:12px;font-weight:700}
+.main-card{max-width:790px;margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:17px;box-shadow:var(--shadow);overflow:hidden}
+.card-top{padding:23px 30px;background:linear-gradient(110deg,#102B46,#164C75);color:white}
+.card-top h2{font-family:'Manrope',sans-serif;font-size:19px;margin-bottom:5px}
+.card-top p{font-size:12px;color:#D8E8F5}
+.form-body{padding:28px 30px 30px}
+.section-heading{font-family:'Manrope',sans-serif;font-size:14px;font-weight:800;margin:3px 0 17px;display:flex;align-items:center;gap:9px}
+.section-heading:before{content:"";width:4px;height:17px;background:var(--blue);border-radius:5px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-bottom:25px}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:8px}
+.required{color:#D94B4B}
+.field input,.field select{
+width:100%;height:46px;border:1px solid #DCE5ED;border-radius:8px;
+padding:0 13px;outline:none;background:#fff;color:var(--navy);font-size:13px;transition:.2s
+}
+.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(8,119,201,.09)}
+.field input::placeholder{color:#9AA9B6}
+.help-text{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5}
+.package-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.package-option{
+display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--border);
+border-radius:9px;cursor:pointer;font-size:12px;font-weight:600;transition:.2s
+}
+.package-option:hover{border-color:var(--blue);background:#F6FAFE}
+.package-option input{width:16px;height:16px;accent-color:var(--blue)}
+.submit-btn{
+width:100%;height:51px;border:0;border-radius:9px;background:var(--blue);color:#fff;
+font-weight:800;font-size:14px;cursor:pointer;transition:.2s;box-shadow:0 7px 18px rgba(8,119,201,.18)
+}
+.submit-btn:hover{background:#0666AC;transform:translateY(-1px)}
+.submit-btn:disabled{opacity:.65;cursor:not-allowed;transform:none}
+.privacy-note{text-align:center;color:var(--muted);font-size:11px;margin-top:13px;line-height:1.6}
+.footer{text-align:center;margin-top:28px;font-size:11px;color:var(--muted)}
+.footer strong{color:var(--navy)}
+.admin-access{margin-top:12px;background:none;border:0;color:#8796A3;font-size:11px;cursor:pointer;text-decoration:underline}
+.success-screen{
+display:none;max-width:650px;margin:20px auto;background:white;border:1px solid var(--border);
+border-radius:17px;box-shadow:var(--shadow);padding:38px 30px;text-align:center
+}
+.success-icon{width:65px;height:65px;display:grid;place-items:center;margin:0 auto 18px;border-radius:50%;background:#E9F8F0;color:#16865B;font-size:30px}
+.success-screen h2{font-family:'Manrope',sans-serif;font-size:25px;margin-bottom:10px}
+.success-screen p{color:var(--muted);font-size:13px;line-height:1.7}
+.social-actions{display:grid;gap:11px;margin-top:25px}
+.social-link{display:block;text-decoration:none;padding:14px;border-radius:9px;color:#fff;font-size:13px;font-weight:800;transition:.2s}
+.social-link:hover{transform:translateY(-2px);opacity:.92}
+.whatsapp{background:#16865B}
+.facebook{background:#1877F2}
+.youtube{background:#D92323}
+.back-home{margin-top:20px;border:0;background:none;color:var(--blue);cursor:pointer;font-size:12px;font-weight:700}
+.modal{display:none;position:fixed;inset:0;background:rgba(8,25,42,.65);z-index:100;padding:18px;overflow-y:auto;align-items:center;justify-content:center}
+.modal.show{display:flex}
+.modal-box{background:#fff;width:100%;max-width:420px;border-radius:14px;padding:27px;box-shadow:0 20px 70px rgba(0,0,0,.2)}
+.modal-box h2{font-family:'Manrope',sans-serif;font-size:20px;margin-bottom:7px}
+.modal-box p{color:var(--muted);font-size:12px;margin-bottom:20px}
+.modal-box input{width:100%;height:45px;border:1px solid var(--border);border-radius:8px;padding:0 12px;margin-bottom:12px;outline:none}
+.modal-actions{display:flex;gap:10px;margin-top:5px}
+.modal-actions button{flex:1;height:43px;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+.login-submit{background:var(--blue);color:#fff}
+.cancel-btn{background:#EDF2F6;color:var(--navy)}
+.admin-panel{display:none;position:fixed;inset:0;z-index:120;background:#F3F6F9;overflow:auto;padding:25px}
+.admin-inner{max-width:1250px;margin:auto}
+.admin-header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+.admin-header h2{font-family:'Manrope',sans-serif;font-size:23px}
+.admin-header p{font-size:12px;color:var(--muted);margin-top:4px}
+.admin-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.admin-buttons button{padding:10px 14px;border:0;border-radius:7px;cursor:pointer;font-size:12px;font-weight:700}
+.refresh-btn{background:#E2F1FC;color:var(--blue)}
+.export-btn{background:#E5F5EC;color:#16865B}
+.logout-btn{background:#FCEAEA;color:#C33}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.stat-card{background:#fff;border:1px solid var(--border);padding:20px;border-radius:11px}
+.stat-card small{color:var(--muted);font-size:11px}
+.stat-card h3{font-size:26px;margin-top:7px;font-family:'Manrope',sans-serif}
+.admin-tools{display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap}
+.admin-tools input,.admin-tools select{height:42px;border:1px solid var(--border);background:white;border-radius:7px;padding:0 12px;outline:none;font-size:12px}
+.admin-tools input{flex:1;min-width:200px}
+.table-wrap{background:white;border:1px solid var(--border);border-radius:11px;overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:1100px;font-size:12px}
+th,td{padding:13px 12px;border-bottom:1px solid #EDF1F4;text-align:left;vertical-align:top}
+th{background:#F7FAFC;color:#637587;font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+td{color:#344B60}
+.delete-btn{background:#FCEAEA;color:#C33;border:0;border-radius:6px;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer}
+.admin-message{font-size:12px;color:var(--muted);padding:20px;text-align:center}
+@media(max-width:650px){
+.page{width:min(100% - 22px,1050px);padding-top:22px}
+.brand img{width:53px;height:53px}
+.brand-name{font-size:18px}
+.intro{margin-bottom:21px}
+.intro h1{font-size:29px}
+.form-body{padding:22px 17px}
+.card-top{padding:20px 18px}
+.form-grid{grid-template-columns:1fr;gap:15px}
+.field.full{grid-column:auto}
+.package-options{grid-template-columns:1fr 1fr}
+.stats{grid-template-columns:1fr 1fr}
+.admin-panel{padding:15px}
+}
+@media(max-width:390px){.package-options{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+
+<div class="page" id="registrationPage">
+
+<div class="brand">
+<img src="images/logo.png" alt="Movtech Logo">
+<div>
+<div class="brand-name">Movtech Online Academy</div>
+<div class="brand-tagline">Innovative Solutions, Exceptional Results.</div>
+</div>
+</div>
+
+<section class="intro">
+<div class="free-label">✦ Free Online Training</div>
+<h1>Build Your Skills with <span>Microsoft</span></h1>
+<p>Join our free introductory Microsoft training and take the first step towards improving your digital skills.</p>
+<div class="info-strip">
+<div class="info-item">✓ 100% Free</div>
+<div class="info-item">2 January2027</div>
+<div class="info-item">⌂ Online Training</div>
+</div>
+</section>
+
+<main class="main-card">
+<div class="card-top">
+<h2>Training Registration</h2>
+<p>Complete the form below to reserve your place.</p>
+</div>
+
+<form id="registrationForm" class="form-body">
+
+<div class="section-heading">Personal Information</div>
+<div class="form-grid">
+
+<div class="field">
+<label>Full Name <span class="required">*</span></label>
+<input type="text" id="fullName" required maxlength="120" placeholder="Enter your full name">
+</div>
+
+<div class="field">
+<label>Email Address <span class="required">*</span></label>
+<input type="email" id="email" required maxlength="150" placeholder="example@email.com">
+</div>
+
+<div class="field">
+<label>Phone / WhatsApp Number <span class="required">*</span></label>
+<input type="tel" id="phone" required maxlength="30" placeholder="+265 ...">
+</div>
+
+<div class="field">
+<label>District of Residence <span class="required">*</span></label>
+<input type="text" id="district" required maxlength="120" placeholder="Type your district of residence">
+</div>
+
+</div>
+
+<div class="section-heading">About You</div>
+<div class="form-grid">
+
+<div class="field">
+<label>Employment Status <span class="required">*</span></label>
+<select id="employmentStatus" required>
+<option value="">Employment status</option>
+<option value="Employed">Employed</option>
+<option value="Self-employed">Self-employed</option>
+<option value="Student">Student</option>
+<option value="Unemployed">Unemployed</option>
+</select>
+</div>
+
+<div class="field" id="workplaceField" style="display:none">
+<label>Organisation / Workplace / Business</label>
+<input type="text" id="workplace" maxlength="150" placeholder="Enter organisation or business name">
+</div>
+
+<div class="field full">
+<label>Which Microsoft package are you familiar with? <span class="required">*</span></label>
+<div class="package-options">
+<label class="package-option"><input type="checkbox" name="package" value="Microsoft Word">Microsoft Word</label>
+<label class="package-option"><input type="checkbox" name="package" value="Microsoft Excel">Microsoft Excel</label>
+<label class="package-option"><input type="checkbox" name="package" value="Microsoft PowerPoint">Microsoft PowerPoint</label>
+<label class="package-option"><input type="checkbox" name="package" value="Microsoft Publisher">Microsoft Publisher</label>
+<label class="package-option"><input type="checkbox" name="package" value="None">None of the above</label>
+</div>
+<div class="help-text">Select all packages you are familiar with. If you have no previous experience, select "None of the above".</div>
+</div>
+
+</div>
+
+<div class="section-heading">Training Requirements</div>
+<div class="form-grid">
+
+<div class="field">
+<label>Do you have access to a laptop? <span class="required">*</span></label>
+<select id="hasLaptop" required>
+<option value="">Select an option</option>
+<option value="Yes">Yes</option>
+<option value="No">No</option>
+</select>
+</div>
+
+<div class="field">
+<label>Do you have access to internet? <span class="required">*</span></label>
+<select id="internetAccess" required>
+<option value="">Select an option</option>
+<option value="Yes - Reliable">Yes - Reliable</option>
+<option value="Yes - Limited">Yes - Limited</option>
+<option value="No">No</option>
+</select>
+</div>
+
+<div class="field full">
+<label>Preferred Saturday Session <span class="required">*</span></label>
+<select id="preferredTime" required>
+<option value="">Choose your preferred session</option>
+<option value="8:00 AM">8:00 AM</option>
+<option value="2:00 PM">2:00 PM</option>
+<option value="4:00 PM">4:00 PM</option>
+<option value="8:00 PM">8:00 PM</option>
+</select>
+<div class="help-text">All session times are Malawi time (CAT).</div>
+</div>
+
+</div>
+
+<button type="submit" class="submit-btn" id="submitBtn">Submit Registration →</button>
+<div class="privacy-note">Your information will only be used for training registration and communication by Movtech Online Academy.</div>
+</form>
+</main>
+
+<footer class="footer">
+<strong>Movtech Online Academy</strong><br>
+Innovative Solutions, Exceptional Results.
+<br>
+<button class="admin-access" id="openAdmin">Login</button>
+</footer>
+</div>
+
+<section class="success-screen" id="successScreen">
+<div class="success-icon">✓</div>
+<h2>Registration Successful!</h2>
+<p>Thank you for registering with Movtech Online Academy. We have received your information. Join our online community and follow our channels for training updates and announcements.</p>
+<div class="social-actions">
+<a class="social-link whatsapp" id="whatsappLink" href="#" target="_blank" rel="noopener">Join WhatsApp Community →</a>
+<a class="social-link facebook" id="facebookLink" href="#" target="_blank" rel="noopener">Follow Our Facebook Page →</a>
+<a class="social-link youtube" id="youtubeLink" href="#" target="_blank" rel="noopener">Subscribe to Our YouTube Channel →</a>
+</div>
+<button class="back-home" onclick="location.reload()">Back to Home</button>
+</section>
+
+<div class="modal" id="adminModal">
+<div class="modal-box">
+<h2>Administrator Login</h2>
+<p>Sign in using your authorised administrator account.</p>
+<form id="adminLoginForm">
+<input type="email" id="adminEmail" placeholder="Admin email" required>
+<input type="password" id="adminPassword" placeholder="Password" required>
+<div class="modal-actions">
+<button type="button" class="cancel-btn" id="closeAdmin">Cancel</button>
+<button type="submit" class="login-submit" id="loginBtn">Sign In</button>
+</div>
+</form>
+</div>
+</div>
+
+<section class="admin-panel" id="adminPanel">
+<div class="admin-inner">
+
+<div class="admin-header">
+<div>
+<h2>Training Registrations</h2>
+<p>Movtech Online Academy · Administrator Dashboard</p>
+</div>
+<div class="admin-buttons">
+<button class="refresh-btn" id="refreshBtn">↻ Refresh</button>
+<button class="export-btn" id="exportBtn">↓ Export CSV</button>
+<button class="logout-btn" id="logoutBtn">Logout</button>
+</div>
+</div>
+
+<div class="stats">
+<div class="stat-card"><small>Total Registrations</small><h3 id="totalCount">0</h3></div>
+<div class="stat-card"><small>Students</small><h3 id="studentCount">0</h3></div>
+<div class="stat-card"><small>Employed / Self-employed</small><h3 id="workingCount">0</h3></div>
+</div>
+
+<div class="admin-tools">
+<input type="search" id="searchRegistrations" placeholder="Search name, email, phone or district...">
+<select id="employmentFilter">
+<option value="">All Employment Statuses</option>
+<option value="Employed">Employed</option>
+<option value="Self-employed">Self-employed</option>
+<option value="Student">Student</option>
+<option value="Unemployed">Unemployed</option>
+</select>
+<select id="timeFilter">
+<option value="">All Sessions</option>
+<option value="8:00 AM">8:00 AM</option>
+<option value="2:00 PM">2:00 PM</option>
+<option value="4:00 PM">4:00 PM</option>
+<option value="8:00 PM">8:00 PM</option>
+</select>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Name</th><th>Email</th><th>Phone</th><th>District</th>
+<th>Employment</th><th>Workplace</th><th>Familiar Packages</th>
+<th>Laptop</th><th>Internet</th><th>Session</th><th>Date Registered</th><th>Action</th>
+</tr>
+</thead>
+<tbody id="registrationsBody">
+<tr><td colspan="12" class="admin-message">Loading registrations...</td></tr>
+</tbody>
+</table>
+</div>
+<div class="admin-message" id="adminStatus"></div>
+</div>
+</section>
+
+<script>
+// ==========================================
+// SUPABASE CONFIGURATION
+// ==========================================
+
+const SUPABASE_URL = "https://qabfkpexcwnnskgfwcve.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_BqQSegfAzNCw_1-Zn_B00w_LEgTgJut";
+
+const WHATSAPP_COMMUNITY = "https://whatsapp.com/channel/0029VaAwCsnGU3BKH1j5Wi1u";
+const FACEBOOK_PAGE = "https://www.facebook.com/profile.php?id=100084126517910";
+const YOUTUBE_CHANNEL = "https://www.youtube.com/@movetkawaza-bs6db";
+
+const supabaseReady =
+    SUPABASE_URL.startsWith("https://qabfkpexcwnnskgfwcve.supabase.co") &&
+    SUPABASE_ANON_KEY.startsWith("sb_publishable_BqQSegfAzNCw_1-Zn_B00w_LEgTgJut");
+
+const supabaseClient = supabaseReady
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null;
+
+let allRegistrations = [];
+let filteredRegistrations = [];
+
+// ==========================================
+// EMPLOYMENT AND PACKAGE FIELDS
+// ==========================================
+
+const employmentStatus=document.getElementById("employmentStatus");
+const workplaceField=document.getElementById("workplaceField");
+const workplaceInput=document.getElementById("workplace");
+
+employmentStatus.addEventListener("change",()=>{
+const show=["Employed","Self-employed"].includes(employmentStatus.value);
+workplaceField.style.display=show?"block":"none";
+workplaceInput.required=show;
+});
+
+document.querySelectorAll('input[name="package"]').forEach(input=>{
+input.addEventListener("change",()=>{
+const none=document.querySelector('input[name="package"][value="None"]');
+
+if(input.value==="None"&&input.checked){
+document.querySelectorAll('input[name="package"]').forEach(other=>{
+if(other.value!=="None")other.checked=false;
+});
+}else if(input.value!=="None"&&input.checked){
+none.checked=false;
+}
+});
+});
+
+function getSelectedPackages(){
+return [...document.querySelectorAll('input[name="package"]:checked')].map(input=>input.value);
+}
+
+// ==========================================
+// SUBMIT REGISTRATION
+// ==========================================
+
+document.getElementById("registrationForm").addEventListener("submit",async event=>{
+event.preventDefault();
+
+if(!supabaseClient){
+alert("Please configure your Supabase URL and publishable key first.");
+return;
+}
+
+const packages=getSelectedPackages();
+if(!packages.length){
+alert("Please select at least one Microsoft package.");
+return;
+}
+
+const status=employmentStatus.value;
+const workplace=workplaceInput.value.trim();
+
+if(["Employed","Self-employed"].includes(status)&&!workplace){
+alert("Please enter your organisation, workplace or business name.");
+workplaceInput.focus();
+return;
+}
+
+const payload={
+full_name:document.getElementById("fullName").value.trim(),
+email:document.getElementById("email").value.trim(),
+phone:document.getElementById("phone").value.trim(),
+location:document.getElementById("district").value.trim(),
+employment_status:status,
+workplace:workplace||null,
+package_familiarity:packages.join(", "),
+has_laptop:document.getElementById("hasLaptop").value==="Yes",
+internet_access:document.getElementById("internetAccess").value,
+preferred_time:document.getElementById("preferredTime").value
+};
+
+const button=document.getElementById("submitBtn");
+button.disabled=true;
+button.textContent="Submitting Registration...";
+
+try{
+const {error}=await supabaseClient.from("training_registrations").insert([payload]);
+if(error)throw error;
+
+document.getElementById("registrationPage").style.display="none";
+document.getElementById("successScreen").style.display="block";
+
+document.getElementById("whatsappLink").href=WHATSAPP_COMMUNITY;
+document.getElementById("facebookLink").href=FACEBOOK_PAGE;
+document.getElementById("youtubeLink").href=YOUTUBE_CHANNEL;
+
+window.scrollTo({top:0,behavior:"smooth"});
+}catch(error){
+console.error(error);
+alert("Registration could not be completed: "+error.message);
+}finally{
+button.disabled=false;
+button.textContent="Submit Registration →";
+}
+});
+
+// ==========================================
+// ADMIN LOGIN
+// ==========================================
+
+const adminModal=document.getElementById("adminModal");
+const adminPanel=document.getElementById("adminPanel");
+
+document.getElementById("openAdmin").addEventListener("click",()=>{
+adminModal.classList.add("show");
+});
+
+document.getElementById("closeAdmin").addEventListener("click",()=>{
+adminModal.classList.remove("show");
+});
+
+async function verifyAdmin(){
+const {data,error}=await supabaseClient.rpc("is_training_admin");
+if(error)throw error;
+if(data!==true)throw new Error("This account is not authorised as a training administrator.");
+}
+
+document.getElementById("adminLoginForm").addEventListener("submit",async event=>{
+event.preventDefault();
+
+if(!supabaseClient){
+alert("Supabase has not been configured.");
+return;
+}
+
+const button=document.getElementById("loginBtn");
+button.disabled=true;
+button.textContent="Signing in...";
+
+try{
+const email=document.getElementById("adminEmail").value.trim();
+const password=document.getElementById("adminPassword").value;
+
+const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+if(error)throw error;
+
+try{
+await verifyAdmin();
+}catch(roleError){
+await supabaseClient.auth.signOut();
+throw roleError;
+}
+
+adminModal.classList.remove("show");
+document.getElementById("registrationPage").style.display="none";
+document.getElementById("successScreen").style.display="none";
+adminPanel.style.display="block";
+await loadRegistrations();
+
+}catch(error){
+alert(error.message||"Unable to sign in.");
+}finally{
+button.disabled=false;
+button.textContent="Sign In";
+}
+});
+
+// ==========================================
+// RESTORE ADMIN SESSION
+// ==========================================
+
+async function restoreAdminSession(){
+if(!supabaseClient)return;
+
+const {data:{session}}=await supabaseClient.auth.getSession();
+if(!session)return;
+
+try{
+await verifyAdmin();
+document.getElementById("registrationPage").style.display="none";
+adminPanel.style.display="block";
+await loadRegistrations();
+}catch(error){
+await supabaseClient.auth.signOut();
+}
+}
+
+// ==========================================
+// LOAD REGISTRATIONS
+// ==========================================
+
+async function loadRegistrations(){
+const tbody=document.getElementById("registrationsBody");
+const status=document.getElementById("adminStatus");
+
+tbody.innerHTML='<tr><td colspan="12" class="admin-message">Loading registrations...</td></tr>';
+
+const {data,error}=await supabaseClient
+.from("training_registrations")
+.select("*")
+.order("created_at",{ascending:false})
+.limit(5000);
+
+if(error){
+console.error(error);
+tbody.innerHTML='<tr><td colspan="12" class="admin-message">Unable to load registrations.</td></tr>';
+status.textContent=error.message;
+return;
+}
+
+allRegistrations=data||[];
+
+document.getElementById("totalCount").textContent=allRegistrations.length;
+document.getElementById("studentCount").textContent=allRegistrations.filter(r=>r.employment_status==="Student").length;
+document.getElementById("workingCount").textContent=allRegistrations.filter(r=>["Employed","Self-employed"].includes(r.employment_status)).length;
+
+renderRegistrations();
+status.textContent=`Showing ${allRegistrations.length} registrations.`;
+}
+
+// ==========================================
+// SEARCH AND FILTER
+// ==========================================
+
+document.getElementById("searchRegistrations").addEventListener("input",renderRegistrations);
+document.getElementById("employmentFilter").addEventListener("change",renderRegistrations);
+document.getElementById("timeFilter").addEventListener("change",renderRegistrations);
+
+function renderRegistrations(){
+const search=document.getElementById("searchRegistrations").value.toLowerCase();
+const employment=document.getElementById("employmentFilter").value;
+const time=document.getElementById("timeFilter").value;
+
+filteredRegistrations=allRegistrations.filter(r=>{
+const searchable=[
+r.full_name,r.email,r.phone,r.location,r.workplace,r.package_familiarity
+].join(" ").toLowerCase();
+
+return searchable.includes(search)&&
+(!employment||r.employment_status===employment)&&
+(!time||r.preferred_time===time);
+});
+
+const tbody=document.getElementById("registrationsBody");
+
+if(!filteredRegistrations.length){
+tbody.innerHTML='<tr><td colspan="12" class="admin-message">No matching registrations found.</td></tr>';
+return;
+}
+
+tbody.innerHTML=filteredRegistrations.map(r=>{
+const date=r.created_at?new Date(r.created_at).toLocaleString():"—";
+const laptop=r.has_laptop===true?"Yes":r.has_laptop===false?"No":"—";
+
+return `
+<tr>
+<td><strong>${escapeHTML(r.full_name)}</strong></td>
+<td>${escapeHTML(r.email)}</td>
+<td>${escapeHTML(r.phone)}</td>
+<td>${escapeHTML(r.location)}</td>
+<td>${escapeHTML(r.employment_status)}</td>
+<td>${escapeHTML(r.workplace||"—")}</td>
+<td>${escapeHTML(r.package_familiarity||"—")}</td>
+<td>${laptop}</td>
+<td>${escapeHTML(r.internet_access)}</td>
+<td>${escapeHTML(r.preferred_time)}</td>
+<td>${escapeHTML(date)}</td>
+<td><button class="delete-btn" data-delete-id="${escapeHTML(r.id)}">Delete</button></td>
+</tr>`;
+}).join("");
+}
+
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,character=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+})[character]);
+}
+
+// ==========================================
+// DELETE REGISTRATION
+// ==========================================
+
+document.getElementById("registrationsBody").addEventListener("click",async event=>{
+const button=event.target.closest("[data-delete-id]");
+if(!button)return;
+
+const id=button.dataset.deleteId;
+if(!confirm("Are you sure you want to permanently delete this registration?"))return;
+
+button.disabled=true;
+
+const {error}=await supabaseClient.from("training_registrations").delete().eq("id",id);
+
+if(error){
+alert("Could not delete registration: "+error.message);
+button.disabled=false;
+return;
+}
+
+await loadRegistrations();
+});
+
+// ==========================================
+// EXPORT CSV
+// ==========================================
+
+document.getElementById("exportBtn").addEventListener("click",()=>{
+if(!filteredRegistrations.length){
+alert("There are no registrations to export.");
+return;
+}
+
+const columns=[
+["Full Name","full_name"],
+["Email","email"],
+["Phone","phone"],
+["District of Residence","location"],
+["Employment Status","employment_status"],
+["Workplace","workplace"],
+["Familiar Microsoft Packages","package_familiarity"],
+["Has Laptop","has_laptop"],
+["Internet Access","internet_access"],
+["Preferred Session","preferred_time"],
+["Registration Date","created_at"]
+];
+
+const csvEscape=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
+const rows=[
+columns.map(c=>csvEscape(c[0])).join(","),
+...filteredRegistrations.map(r=>columns.map(c=>csvEscape(r[c[1]])).join(","))
+];
+
+const blob=new Blob(["\uFEFF"+rows.join("\n")],{type:"text/csv;charset=utf-8;"});
+const url=URL.createObjectURL(blob);
+const link=document.createElement("a");
+link.href=url;
+link.download="movtech-training-registrations.csv";
+link.click();
+URL.revokeObjectURL(url);
+});
+
+// ==========================================
+// ADMIN CONTROLS
+// ==========================================
+
+document.getElementById("refreshBtn").addEventListener("click",loadRegistrations);
+
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
+await supabaseClient.auth.signOut();
+adminPanel.style.display="none";
+document.getElementById("registrationPage").style.display="block";
+document.getElementById("adminLoginForm").reset();
+window.scrollTo({top:0,behavior:"smooth"});
+});
+
+restoreAdminSession();
+</script>
+</body>
+</html>
